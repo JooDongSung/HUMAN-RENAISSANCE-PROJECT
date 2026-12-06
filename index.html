@@ -23,10 +23,29 @@ section{padding:76px 0}.dark{background:var(--navy);color:white}.dark .intro{col
 .principles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px}.principle{border:1px solid #ffffff28;border-radius:7px;padding:20px}.principle h3{color:#f0d69f;margin:0 0 7px}.principle p{margin:0;color:#cbd5e0}
 .statement{background:#eee9dd;text-align:center}.statement blockquote{font-size:clamp(1.5rem,3vw,2.5rem);font-weight:bold;line-height:1.35;max-width:900px;margin:22px auto}
 footer{background:#0b1423;color:#d4dce7;padding:34px 0}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.small{font-size:.82rem;color:#9eacbd}
-@media(max-width:760px){nav{display:none}.grid,.principles{grid-template-columns:1fr}.hero{padding:76px 0}section{padding:58px 0}}
+.search-wrap{padding:0 0 14px;position:relative}
+#siteSearch{display:flex;gap:8px;max-width:560px;margin-left:auto}
+#searchInput{flex:1;min-width:0;border:1px solid #ffffff55;border-radius:6px;background:#ffffff12;color:white;padding:11px 13px;font-size:16px;outline-offset:2px}
+#searchInput::placeholder{color:#c4cfdb}
+#siteSearch button{border-radius:6px;background:var(--gold);border:0;color:#142238;font-weight:bold;padding:9px 18px}
+.search-results{position:absolute;right:4%;top:calc(100% - 8px);width:min(560px,92%);background:white;color:var(--ink);border:1px solid #ddd6c8;border-radius:8px;box-shadow:0 12px 30px #0003;z-index:10;max-height:55vh;overflow:auto;padding:8px}
+.search-result{display:block;width:100%;text-align:left;background:white;color:var(--ink);border:0;border-radius:5px;padding:10px 12px;cursor:pointer}
+.search-result:hover,.search-result:focus{background:#f2eee5}
+.search-result strong{display:block;color:#8b682d;margin-bottom:2px}
+.search-result span{display:block;font-size:.88rem;color:#526176}
+.search-empty{padding:12px;color:#526176;font-size:.9rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){nav{display:none}.nav{min-height:62px}.search-wrap{padding-bottom:12px}#siteSearch{max-width:none}.search-results{right:4%;width:92%}.grid,.principles{grid-template-columns:1fr}.hero{padding:76px 0}section{padding:58px 0}}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#">THE HUMAN RENAISSANCE PROJECT<small>FOR HUMANITY · FOR LIFE · FOR THE FUTURE</small></a>
-<nav><a href="#about" data-en="About" data-ko="소개">About</a><a href="#mission" data-en="Mission" data-ko="사명">Mission</a><a href="#declaration" data-en="Declaration" data-ko="창립 선언">Declaration</a><a href="#logosai" data-en="Ethical AI" data-ko="AI 윤리">Ethical AI</a><a href="#research" data-en="Research" data-ko="연구">Research</a><a href="#global" data-en="Global Network" data-ko="국제 협력">Global Network</a><a href="#join" data-en="Join Us" data-ko="참여하기">Join Us</a></nav><button id="lang">한국어</button></div></header>
+<nav><a href="#about" data-en="About" data-ko="소개">About</a><a href="#mission" data-en="Mission" data-ko="사명">Mission</a><a href="#declaration" data-en="Declaration" data-ko="창립 선언">Declaration</a><a href="#logosai" data-en="Ethical AI" data-ko="AI 윤리">Ethical AI</a><a href="#research" data-en="Research" data-ko="연구">Research</a><a href="#global" data-en="Global Network" data-ko="국제 협력">Global Network</a><a href="#join" data-en="Join Us" data-ko="참여하기">Join Us</a></nav><button id="lang">한국어</button></div>
+<div class="wrap search-wrap">
+<form id="siteSearch" role="search" aria-label="Site search">
+<label class="sr-only" for="searchInput" data-en="Search this website" data-ko="홈페이지 검색">Search this website</label>
+<input id="searchInput" type="search" placeholder="Search this website..." data-en-placeholder="Search this website..." data-ko-placeholder="홈페이지에서 검색..." autocomplete="off">
+<button type="submit" id="searchButton" data-en="Search" data-ko="검색">Search</button>
+</form><div id="searchResults" class="search-results" aria-live="polite" hidden></div>
+</div></header>
 <main>
 <section class="hero"><div class="wrap"><div class="kicker" data-en="A global initiative for a more humane future" data-ko="더 인간다운 미래를 위한 국제 프로젝트">A global initiative for a more humane future</div>
 <h1 data-en="A New Humanity.<br>A New Consciousness.<br>A New Civilization." data-ko="새로운 인류.<br>새로운 의식.<br>새로운 문명.">A New Humanity.<br>A New Consciousness.<br>A New Civilization.</h1>
@@ -97,5 +116,46 @@ footer{background:#0b1423;color:#d4dce7;padding:34px 0}.foot{display:flex;justif
 <p class="intro" data-en="We welcome thoughtful participation from individuals, researchers, educators, technologists, and organizations committed to human dignity and a better future. This is an invitation to dialogue; formal membership and institutional partnerships will be announced only when established." data-ko="인간의 존엄성과 더 나은 미래를 함께 추구하는 시민, 연구자, 교육자, 기술자, 기관의 참여를 환영합니다. 이곳은 대화의 초대장입니다. 공식 회원제와 기관 협력 체계는 실제로 마련된 후 안내하겠습니다.">We welcome thoughtful participation from individuals, researchers, educators, technologists, and organizations committed to human dignity and a better future. This is an invitation to dialogue; formal membership and institutional partnerships will be announced only when established.</p>
 <p><strong>Founder & Global Chairperson</strong><br><span class="small">THE HUMAN RENAISSANCE PROJECT</span></p><p><a href="mailto:luckydsjoo@gmail.com?subject=Human%20Renaissance%20Project%20-%20Global%20Dialogue">luckydsjoo@gmail.com</a></p><p class="small" data-en="To start a conversation, please introduce yourself or your organization, describe your area of interest, and suggest how you would like to contribute. Please do not send confidential or sensitive personal information." data-ko="대화를 시작하시려면 본인 또는 소속 기관, 관심 분야, 참여하고 싶은 방식 등을 간단히 소개해 주세요. 기밀정보나 민감한 개인정보는 보내지 마시기 바랍니다.">To start a conversation, please introduce yourself or your organization, describe your area of interest, and suggest how you would like to contribute. Please do not send confidential or sensitive personal information.</p></div></section>
 </main><footer><div class="wrap foot"><div><strong>THE HUMAN RENAISSANCE PROJECT</strong><div class="small">A New Humanity. A New Consciousness. A New Civilization.</div></div><div class="small">For Humanity · For Life · For the Future<br>© The Human Renaissance Project</div></div></footer>
-<script>let korean=false;document.getElementById('lang').addEventListener('click',()=>{korean=!korean;document.documentElement.lang=korean?'ko':'en';document.querySelectorAll('[data-en]').forEach(e=>e.innerHTML=korean?e.dataset.ko:e.dataset.en);document.getElementById('lang').textContent=korean?'English':'한국어';});</script>
+<script>
+let korean=false;
+const langButton=document.getElementById('lang');
+function setLanguage(){
+ document.documentElement.lang=korean?'ko':'en';
+ document.querySelectorAll('[data-en]').forEach(e=>e.innerHTML=korean?e.dataset.ko:e.dataset.en);
+ document.querySelectorAll('[data-en-placeholder]').forEach(e=>e.placeholder=korean?e.dataset.koPlaceholder:e.dataset.enPlaceholder);
+ langButton.textContent=korean?'English':'한국어';
+}
+langButton.addEventListener('click',()=>{korean=!korean;setLanguage();});
+const searchForm=document.getElementById('siteSearch');
+const searchInput=document.getElementById('searchInput');
+const searchResults=document.getElementById('searchResults');
+function searchableText(section){
+ return [section.innerText,...Array.from(section.querySelectorAll('[data-en],[data-ko]')).flatMap(el=>[el.dataset.en||'',el.dataset.ko||''])].join(' ').toLocaleLowerCase();
+}
+function runSearch(){
+ const q=searchInput.value.trim().toLocaleLowerCase();
+ searchResults.replaceChildren();
+ if(!q){searchResults.hidden=true;return;}
+ const sections=Array.from(document.querySelectorAll('main section'));
+ const matches=sections.map(section=>({section,text:searchableText(section)})).filter(item=>item.text.includes(q)).slice(0,8);
+ if(!matches.length){
+  const empty=document.createElement('div');empty.className='search-empty';empty.textContent=korean?'검색 결과가 없습니다. 다른 검색어를 입력해 주세요.':'No results found. Try another keyword.';searchResults.append(empty);
+ }else{
+  matches.forEach(({section})=>{
+   const link=document.createElement('a');link.className='search-result';link.href='#'+(section.id||'');
+   const heading=section.querySelector('h1,h2,h3,.eyebrow');
+   const title=document.createElement('strong');title.textContent=heading?(korean?(heading.dataset.ko||heading.innerText):(heading.dataset.en||heading.innerText)): (korean?'홈페이지 내용':'Website content');
+   const excerpt=document.createElement('span');const paragraph=section.querySelector('p');excerpt.textContent=(paragraph?.innerText||section.innerText).trim().slice(0,150)+'…';
+   link.append(title,excerpt);link.addEventListener('click',()=>{searchResults.hidden=true;});
+   searchResults.append(link);
+  });
+ }
+ searchResults.hidden=false;
+}
+searchForm.addEventListener('submit',event=>{event.preventDefault();runSearch();});
+searchInput.addEventListener('input',runSearch);
+document.addEventListener('click',event=>{if(!searchForm.contains(event.target)&&!searchResults.contains(event.target))searchResults.hidden=true;});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')searchResults.hidden=true;});
+setLanguage();
+</script>
 </body></html>
