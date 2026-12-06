@@ -38,7 +38,7 @@ footer{background:#0b1423;color:#d4dce7;padding:34px 0}.foot{display:flex;justif
 @media(max-width:760px){nav{display:none}.nav{min-height:62px}.search-wrap{padding-bottom:12px}#siteSearch{max-width:none}.search-results{right:4%;width:92%}.grid,.principles{grid-template-columns:1fr}.hero{padding:76px 0}section{padding:58px 0}}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#">THE HUMAN RENAISSANCE PROJECT<small>FOR HUMANITY · FOR LIFE · FOR THE FUTURE</small></a>
-<nav><a href="#about" data-en="About" data-ko="소개">About</a><a href="#mission" data-en="Mission" data-ko="사명">Mission</a><a href="#declaration" data-en="Declaration" data-ko="창립 선언">Declaration</a><a href="#logosai" data-en="Ethical AI" data-ko="AI 윤리">Ethical AI</a><a href="#research" data-en="Research" data-ko="연구">Research</a><a href="#global" data-en="Global Network" data-ko="국제 협력">Global Network</a><a href="#join" data-en="Join Us" data-ko="참여하기">Join Us</a></nav><button id="lang">한국어</button></div>
+<nav><a href="#about" data-en="About" data-ko="소개">About</a><a href="#mission" data-en="Mission" data-ko="사명">Mission</a><a href="#declaration" data-en="Declaration" data-ko="창립 선언">Declaration</a><a href="#logosai" data-en="Ethical AI" data-ko="AI 윤리">Ethical AI</a><a href="#research" data-en="Research" data-ko="연구">Research</a><a href="knowledge.html" data-en="Knowledge Hub" data-ko="지식 자료실">Knowledge Hub</a><a href="#global" data-en="Global Network" data-ko="국제 협력">Global Network</a><a href="#join" data-en="Join Us" data-ko="참여하기">Join Us</a></nav><button id="lang">한국어</button></div>
 <div class="wrap search-wrap">
 <form id="siteSearch" role="search" aria-label="Site search">
 <label class="sr-only" for="searchInput" data-en="Search this website" data-ko="홈페이지 검색">Search this website</label>
@@ -94,7 +94,7 @@ footer{background:#0b1423;color:#d4dce7;padding:34px 0}.foot{display:flex;justif
 <section id="research"><div class="wrap">
 <div class="eyebrow" data-en="Global Research Agenda" data-ko="국제 연구 의제">Global Research Agenda</div>
 <h2 data-en="Questions worthy of our collective intelligence." data-ko="인류의 집단지성이 함께 풀어야 할 질문들.">Questions worthy of our collective intelligence.</h2>
-<div class="grid">
+<p><a class="btn gold" href="knowledge.html" data-en="Explore the Knowledge Hub" data-ko="지식 자료실 살펴보기">Explore the Knowledge Hub</a></p><div class="grid">
 <article class="card"><div class="num">01</div><h3>AI Safety & Accountability</h3><p data-en="How can autonomous systems remain transparent, controllable, and answerable?" data-ko="자율 시스템의 투명성·통제 가능성·책임성을 어떻게 확보할 것인가?">How can autonomous systems remain transparent, controllable, and answerable?</p></article>
 <article class="card"><div class="num">02</div><h3>Human Flourishing</h3><p data-en="How should education and institutions nurture wisdom, creativity, and dignity?" data-ko="교육과 제도는 지혜·창의성·존엄성을 어떻게 키울 것인가?">How should education and institutions nurture wisdom, creativity, and dignity?</p></article>
 <article class="card"><div class="num">03</div><h3>Planetary Well-being</h3><p data-en="How can innovation serve ecological resilience and future generations?" data-ko="혁신은 생태적 회복력과 미래 세대를 어떻게 섬길 것인가?">How can innovation serve ecological resilience and future generations?</p></article>
@@ -152,6 +152,26 @@ function getDeclarationIndex(){
  }
  return declarationIndexPromise;
 }
+let knowledgeIndexPromise;
+function getKnowledgeIndex(){
+ if(!knowledgeIndexPromise){
+  knowledgeIndexPromise=fetch('knowledge.html').then(response=>{
+   if(!response.ok) throw new Error('Knowledge hub could not be loaded');
+   return response.text();
+  }).then(markup=>{
+   const doc=new DOMParser().parseFromString(markup,'text/html');
+   return Array.from(doc.querySelectorAll('main .resource')).map(section=>({
+    href:'knowledge.html#'+section.id,
+    title:section.querySelector('h2')?.innerText||'Knowledge resource',
+    enTitle:section.querySelector('h2')?.dataset.en||section.querySelector('h2')?.innerText||'Knowledge resource',
+    koTitle:section.querySelector('h2')?.dataset.ko||section.querySelector('h2')?.innerText||'지식 자료',
+    excerpt:section.querySelector('p')?.innerText||section.innerText,
+    text:searchableText(section)
+   }));
+  }).catch(()=>[]);
+ }
+ return knowledgeIndexPromise;
+}
 function addSearchResult(item){
  const link=document.createElement('a');link.className='search-result';link.href=item.href;
  const title=document.createElement('strong');title.textContent=korean?(item.koTitle||item.title):(item.enTitle||item.title);
@@ -171,8 +191,8 @@ async function runSearch(){
   koTitle:section.querySelector('h1,h2,h3,.eyebrow')?.dataset.ko||section.querySelector('h1,h2,h3,.eyebrow')?.innerText||'홈페이지 내용',
   excerpt:section.querySelector('p')?.innerText||section.innerText,text:searchableText(section)
  }));
- const declaration=await getDeclarationIndex();
- const matches=[...local,...declaration].filter(item=>item.text.includes(q)).slice(0,10);
+ const [declaration,knowledge]=await Promise.all([getDeclarationIndex(),getKnowledgeIndex()]);
+ const matches=[...local,...declaration,...knowledge].filter(item=>item.text.includes(q)).slice(0,10);
  searchResults.replaceChildren();
  if(!matches.length){
   const empty=document.createElement('div');empty.className='search-empty';empty.textContent=korean?'검색 결과가 없습니다. 다른 검색어를 입력해 주세요.':'No results found. Try another keyword.';searchResults.append(empty);
