@@ -44,7 +44,7 @@ footer{background:#0b1423;color:#d4dce7;padding:34px 0}.foot{display:flex;justif
 <label class="sr-only" for="searchInput" data-en="Search this website" data-ko="홈페이지 검색">Search this website</label>
 <input id="searchInput" type="search" placeholder="Search this website..." data-en-placeholder="Search this website..." data-ko-placeholder="홈페이지에서 검색..." autocomplete="off">
 <button type="submit" id="searchButton" data-en="Search" data-ko="검색">Search</button>
-</form><div id="searchResults" class="search-results" aria-live="polite" hidden></div>
+</form><div id="searchResults" class="search-results" aria-live="polite" hidden></div><p class="small search-hint" data-en="Search the homepage and the full 2027 declaration." data-ko="홈페이지와 2027 창립 선언문 전체에서 검색합니다.">Search the homepage and the full 2027 declaration.</p>
 </div></header>
 <main>
 <section class="hero"><div class="wrap"><div class="kicker" data-en="A global initiative for a more humane future" data-ko="더 인간다운 미래를 위한 국제 프로젝트">A global initiative for a more humane future</div>
@@ -132,25 +132,51 @@ const searchResults=document.getElementById('searchResults');
 function searchableText(section){
  return [section.innerText,...Array.from(section.querySelectorAll('[data-en],[data-ko]')).flatMap(el=>[el.dataset.en||'',el.dataset.ko||''])].join(' ').toLocaleLowerCase();
 }
-function runSearch(){
+let declarationIndexPromise;
+function getDeclarationIndex(){
+ if(!declarationIndexPromise){
+  declarationIndexPromise=fetch('declaration-2027.html').then(response=>{
+   if(!response.ok) throw new Error('Declaration could not be loaded');
+   return response.text();
+  }).then(markup=>{
+   const doc=new DOMParser().parseFromString(markup,'text/html');
+   return Array.from(doc.querySelectorAll('main .article')).map(section=>({
+    href:'declaration-2027.html#'+section.id,
+    title:section.querySelector('h2')?.innerText||'2027 Declaration',
+    enTitle:section.querySelector('h2')?.dataset.en||section.querySelector('h2')?.innerText||'2027 Declaration',
+    koTitle:section.querySelector('h2')?.dataset.ko||section.querySelector('h2')?.innerText||'2027 창립 선언문',
+    excerpt:section.querySelector('p')?.innerText||section.innerText,
+    text:searchableText(section)
+   }));
+  }).catch(()=>[]);
+ }
+ return declarationIndexPromise;
+}
+function addSearchResult(item){
+ const link=document.createElement('a');link.className='search-result';link.href=item.href;
+ const title=document.createElement('strong');title.textContent=korean?(item.koTitle||item.title):(item.enTitle||item.title);
+ const excerpt=document.createElement('span');excerpt.textContent=(item.excerpt||'').trim().slice(0,150)+'…';
+ link.append(title,excerpt);link.addEventListener('click',()=>{searchResults.hidden=true;});
+ searchResults.append(link);
+}
+async function runSearch(){
  const q=searchInput.value.trim().toLocaleLowerCase();
  searchResults.replaceChildren();
  if(!q){searchResults.hidden=true;return;}
- const sections=Array.from(document.querySelectorAll('main section'));
- const matches=sections.map(section=>({section,text:searchableText(section)})).filter(item=>item.text.includes(q)).slice(0,8);
+ searchResults.hidden=false;
+ const loading=document.createElement('div');loading.className='search-empty';loading.textContent=korean?'검색 중…':'Searching…';searchResults.append(loading);
+ const local=Array.from(document.querySelectorAll('main section')).map(section=>({
+  href:'#'+(section.id||''),title:section.querySelector('h1,h2,h3,.eyebrow')?.innerText||'Website content',
+  enTitle:section.querySelector('h1,h2,h3,.eyebrow')?.dataset.en||section.querySelector('h1,h2,h3,.eyebrow')?.innerText||'Website content',
+  koTitle:section.querySelector('h1,h2,h3,.eyebrow')?.dataset.ko||section.querySelector('h1,h2,h3,.eyebrow')?.innerText||'홈페이지 내용',
+  excerpt:section.querySelector('p')?.innerText||section.innerText,text:searchableText(section)
+ }));
+ const declaration=await getDeclarationIndex();
+ const matches=[...local,...declaration].filter(item=>item.text.includes(q)).slice(0,10);
+ searchResults.replaceChildren();
  if(!matches.length){
   const empty=document.createElement('div');empty.className='search-empty';empty.textContent=korean?'검색 결과가 없습니다. 다른 검색어를 입력해 주세요.':'No results found. Try another keyword.';searchResults.append(empty);
- }else{
-  matches.forEach(({section})=>{
-   const link=document.createElement('a');link.className='search-result';link.href='#'+(section.id||'');
-   const heading=section.querySelector('h1,h2,h3,.eyebrow');
-   const title=document.createElement('strong');title.textContent=heading?(korean?(heading.dataset.ko||heading.innerText):(heading.dataset.en||heading.innerText)): (korean?'홈페이지 내용':'Website content');
-   const excerpt=document.createElement('span');const paragraph=section.querySelector('p');excerpt.textContent=(paragraph?.innerText||section.innerText).trim().slice(0,150)+'…';
-   link.append(title,excerpt);link.addEventListener('click',()=>{searchResults.hidden=true;});
-   searchResults.append(link);
-  });
- }
- searchResults.hidden=false;
+ }else matches.forEach(addSearchResult);
 }
 searchForm.addEventListener('submit',event=>{event.preventDefault();runSearch();});
 searchInput.addEventListener('input',runSearch);
