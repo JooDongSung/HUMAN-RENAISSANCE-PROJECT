@@ -38,7 +38,7 @@ footer{background:#0b1423;color:#d4dce7;padding:34px 0}.foot{display:flex;justif
 @media(max-width:760px){nav{display:none}.nav{min-height:62px}.search-wrap{padding-bottom:12px}#siteSearch{max-width:none}.search-results{right:4%;width:92%}.grid,.principles{grid-template-columns:1fr}.hero{padding:76px 0}section{padding:58px 0}}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#">THE HUMAN RENAISSANCE PROJECT<small>FOR HUMANITY · FOR LIFE · FOR THE FUTURE</small></a>
-<nav><a href="#about" data-en="About" data-ko="소개">About</a><a href="#mission" data-en="Mission" data-ko="사명">Mission</a><a href="#declaration" data-en="Declaration" data-ko="창립 선언">Declaration</a><a href="#logosai" data-en="Ethical AI" data-ko="AI 윤리">Ethical AI</a><a href="#research" data-en="Research" data-ko="연구">Research</a><a href="knowledge.html" data-en="Knowledge Hub" data-ko="지식 자료실">Knowledge Hub</a><a href="#global" data-en="Global Network" data-ko="국제 협력">Global Network</a><a href="#join" data-en="Join Us" data-ko="참여하기">Join Us</a></nav><button id="lang">한국어</button></div>
+<nav><a href="#about" data-en="About" data-ko="소개">About</a><a href="#mission" data-en="Mission" data-ko="사명">Mission</a><a href="#declaration" data-en="Declaration" data-ko="창립 선언">Declaration</a><a href="#logosai" data-en="Ethical AI" data-ko="AI 윤리">Ethical AI</a><a href="#research" data-en="Research" data-ko="연구">Research</a><a href="knowledge.html" data-en="Knowledge Hub" data-ko="지식 자료실">Knowledge Hub</a><a href="research-framework.html" data-en="AI Research" data-ko="AI 연구">AI Research</a><a href="#global" data-en="Global Network" data-ko="국제 협력">Global Network</a><a href="#join" data-en="Join Us" data-ko="참여하기">Join Us</a></nav><button id="lang">한국어</button></div>
 <div class="wrap search-wrap">
 <form id="siteSearch" role="search" aria-label="Site search">
 <label class="sr-only" for="searchInput" data-en="Search this website" data-ko="홈페이지 검색">Search this website</label>
@@ -172,6 +172,26 @@ function getKnowledgeIndex(){
  }
  return knowledgeIndexPromise;
 }
+let frameworkIndexPromise;
+function getFrameworkIndex(){
+ if(!frameworkIndexPromise){
+  frameworkIndexPromise=fetch('research-framework.html').then(response=>{
+   if(!response.ok) throw new Error('Research framework could not be loaded');
+   return response.text();
+  }).then(markup=>{
+   const doc=new DOMParser().parseFromString(markup,'text/html');
+   return Array.from(doc.querySelectorAll('main .panel')).map(section=>({
+    href:'research-framework.html',
+    title:section.querySelector('h2')?.innerText||'AI Research Framework',
+    enTitle:section.querySelector('h2')?.dataset.en||section.querySelector('h2')?.innerText||'AI Research Framework',
+    koTitle:section.querySelector('h2')?.dataset.ko||section.querySelector('h2')?.innerText||'AI 연구 프레임워크',
+    excerpt:section.querySelector('p')?.innerText||section.innerText,
+    text:searchableText(section)
+   }));
+  }).catch(()=>[]);
+ }
+ return frameworkIndexPromise;
+}
 function addSearchResult(item){
  const link=document.createElement('a');link.className='search-result';link.href=item.href;
  const title=document.createElement('strong');title.textContent=korean?(item.koTitle||item.title):(item.enTitle||item.title);
@@ -191,8 +211,8 @@ async function runSearch(){
   koTitle:section.querySelector('h1,h2,h3,.eyebrow')?.dataset.ko||section.querySelector('h1,h2,h3,.eyebrow')?.innerText||'홈페이지 내용',
   excerpt:section.querySelector('p')?.innerText||section.innerText,text:searchableText(section)
  }));
- const [declaration,knowledge]=await Promise.all([getDeclarationIndex(),getKnowledgeIndex()]);
- const matches=[...local,...declaration,...knowledge].filter(item=>item.text.includes(q)).slice(0,10);
+ const [declaration,knowledge,framework]=await Promise.all([getDeclarationIndex(),getKnowledgeIndex(),getFrameworkIndex()]);
+ const matches=[...local,...declaration,...knowledge,...framework].filter(item=>item.text.includes(q)).slice(0,10);
  searchResults.replaceChildren();
  if(!matches.length){
   const empty=document.createElement('div');empty.className='search-empty';empty.textContent=korean?'검색 결과가 없습니다. 다른 검색어를 입력해 주세요.':'No results found. Try another keyword.';searchResults.append(empty);
