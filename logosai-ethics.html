@@ -442,7 +442,80 @@
 <button id="coreValidate">Validate structure and generate report</button> <button class="secondary" id="coreCopy">Copy report</button>
 <div id="coreOutput" class="output" aria-live="polite">Structural validation report will appear here.</div>
 <div class="notice"><b>Interpretation of results</b><p>“Structurally complete” means only that the entered identifiers and references passed these checks. It does not mean the sources are authentic, the evidence is sufficient, the reasoning is sound, or the conclusion is correct. Missing or conflicting information must remain visible rather than being silently filled.</p></div>
-</section></main><footer><div class="wrap">THE HUMAN RENAISSANCE PROJECT · TRUTH · LOVE · WISDOM · CREATION</div></footer>
+</section>
+<section class="panel" id="multi-source-intelligence-knowledge-graph">
+  <div class="section-kicker">SECTION 23 · KNOWLEDGE GRAPH</div>
+  <h2>LOGOSAI MULTI-SOURCE INTELLIGENCE &amp; KNOWLEDGE GRAPH ENGINE</h2>
+  <p>철학·역사·과학·법률·AI 윤리 등 서로 다른 지식 영역의 주장, 근거, 출처와 관계를 하나의 검토 가능한 구조로 정리하는 지식 그래프 설계 모듈입니다.</p>
+  <div class="notice"><strong>검토 범위:</strong> 이 화면은 사용자가 입력한 자료의 식별자·필수 항목·연결 관계를 구조적으로 점검합니다. 출처의 진위, 주장의 사실성, 관계의 의미를 자동 판정하거나 인터넷에서 자료를 수집하지 않습니다.</div>
+  <div class="grid two">
+    <div>
+      <h3>1. 지식 노드 등록</h3>
+      <label for="kg-node-id">노드 ID</label><input id="kg-node-id" placeholder="예: N-001">
+      <label for="kg-node-type">노드 유형</label><select id="kg-node-type"><option value="">선택</option><option>concept</option><option>person</option><option>institution</option><option>event</option><option>theory</option><option>document</option><option>dataset</option><option>technology</option><option>legal_norm</option></select>
+      <label for="kg-node-label">명칭 / 주장 / 제목</label><input id="kg-node-label" placeholder="노드의 명칭 또는 핵심 주장">
+      <label for="kg-node-domain">지식 영역</label><select id="kg-node-domain"><option value="">선택</option><option>philosophy</option><option>history</option><option>science</option><option>law</option><option>ai_ethics</option><option>technology</option><option>humanities</option><option>governance</option><option>other</option></select>
+      <label for="kg-node-summary">요약 및 해석상 주의점</label><textarea id="kg-node-summary" rows="3" placeholder="핵심 내용, 적용 범위, 해석상 한계"></textarea>
+      <label for="kg-node-source">연결 출처 ID</label><input id="kg-node-source" placeholder="예: S-001 (선택 가능)">
+      <label for="kg-node-status">검토 상태</label><select id="kg-node-status"><option>unreviewed</option><option>reviewed</option><option>disputed</option><option>provisional</option></select>
+      <button type="button" id="kg-add-node">노드 추가</button>
+    </div>
+    <div>
+      <h3>2. 출처 등록</h3>
+      <label for="kg-source-id">출처 ID</label><input id="kg-source-id" placeholder="예: S-001">
+      <label for="kg-source-author">저자 / 발행기관</label><input id="kg-source-author">
+      <label for="kg-source-title">자료 제목</label><input id="kg-source-title">
+      <label for="kg-source-date">발행일 / 버전</label><input id="kg-source-date" placeholder="연도 또는 버전">
+      <label for="kg-source-locator">URL / 서지정보 / 위치</label><input id="kg-source-locator" placeholder="URL 또는 문헌 식별정보">
+      <label for="kg-source-type">자료 유형</label><select id="kg-source-type"><option value="">선택</option><option>primary</option><option>secondary</option><option>standard</option><option>law_or_policy</option><option>dataset</option><option>other</option></select>
+      <label for="kg-source-status">출처 확인 상태</label><select id="kg-source-status"><option>unverified</option><option>user_checked</option><option>independently_checked</option><option>disputed</option></select>
+      <button type="button" id="kg-add-source">출처 추가</button>
+      <p class="small">‘확인됨’ 표시는 입력자가 선언한 상태이며, 시스템이 원문이나 발행기관을 인증했다는 뜻이 아닙니다.</p>
+    </div>
+  </div>
+  <div class="grid two">
+    <div>
+      <h3>3. 노드 간 관계 등록</h3>
+      <label for="kg-edge-id">관계 ID</label><input id="kg-edge-id" placeholder="예: R-001">
+      <label for="kg-edge-from">출발 노드 ID</label><input id="kg-edge-from" placeholder="N-001">
+      <label for="kg-edge-type">관계 유형</label><select id="kg-edge-type"><option value="">선택</option><option>supports</option><option>contradicts</option><option>influences</option><option>part_of</option><option>cites</option><option>applies_to</option><option>derived_from</option><option>related_to</option><option>precedes</option></select>
+      <label for="kg-edge-to">도착 노드 ID</label><input id="kg-edge-to" placeholder="N-002">
+      <label for="kg-edge-source">근거 출처 ID (선택)</label><input id="kg-edge-source" placeholder="S-001">
+      <label for="kg-edge-note">관계 설명 및 근거 요약</label><textarea id="kg-edge-note" rows="3"></textarea>
+      <button type="button" id="kg-add-edge">관계 추가</button>
+    </div>
+    <div>
+      <h3>4. 상충 해석 및 불확실성 기록</h3>
+      <label for="kg-conflict-nodes">관련 노드 ID</label><input id="kg-conflict-nodes" placeholder="N-001, N-002">
+      <label for="kg-conflict-kind">쟁점 유형</label><select id="kg-conflict-kind"><option>conflicting_accounts</option><option>alternative_interpretation</option><option>uncertain_evidence</option><option>scope_disagreement</option><option>unresolved_question</option></select>
+      <label for="kg-conflict-detail">쟁점·대안 설명·미해결 사항</label><textarea id="kg-conflict-detail" rows="4" placeholder="서로 다른 견해와 각각의 근거, 남은 불확실성을 구분해 기록"></textarea>
+      <button type="button" id="kg-add-conflict">쟁점 기록</button>
+      <p class="small">상충 관계는 오류로 단정하지 않습니다. 학술적 논쟁이나 관점 차이일 수 있으므로 별도 검토 대상으로 보존합니다.</p>
+    </div>
+  </div>
+  <h3>5. 등록 현황</h3>
+  <div class="grid three">
+    <div class="metric"><strong id="kg-node-count">0</strong><span>노드</span></div>
+    <div class="metric"><strong id="kg-edge-count">0</strong><span>관계</span></div>
+    <div class="metric"><strong id="kg-source-count">0</strong><span>출처</span></div>
+  </div>
+  <div class="grid two">
+    <div><h4>노드 목록</h4><div id="kg-node-list" class="data-list">등록된 노드가 없습니다.</div></div>
+    <div><h4>출처 목록</h4><div id="kg-source-list" class="data-list">등록된 출처가 없습니다.</div></div>
+  </div>
+  <h4>관계 및 쟁점 목록</h4><div id="kg-edge-list" class="data-list">등록된 관계가 없습니다.</div>
+  <div id="kg-conflict-list" class="data-list">등록된 쟁점이 없습니다.</div>
+  <h3>6. 구조 검증</h3>
+  <p>검증은 식별자 중복, 필수 입력 누락, 존재하지 않는 노드·출처 참조, 고립 노드, 연결되지 않은 출처, 상충 관계의 공존 여부 등을 표시합니다.</p>
+  <button type="button" id="kg-validate">지식 그래프 구조 검증</button>
+  <div id="kg-validation" class="result" aria-live="polite">아직 검증하지 않았습니다.</div>
+  <h3>7. 검토 보고서</h3>
+  <textarea id="kg-report" rows="12" readonly placeholder="검증 후 보고서가 생성됩니다."></textarea>
+  <div class="button-row"><button type="button" id="kg-generate-report">보고서 생성</button><button type="button" id="kg-copy-report">보고서 복사</button><button type="button" id="kg-export-json">JSON 내보내기</button></div>
+  <p class="small">입력 데이터는 이 페이지의 현재 실행 세션에서만 관리됩니다. 서버 저장, 다중 사용자 동기화, 변조 방지 원장, 외부 지식 그래프 연동은 구현되어 있지 않습니다. 새로고침 시 입력 내용이 사라질 수 있습니다.</p>
+</section>
+
+</main><footer><div class="wrap">THE HUMAN RENAISSANCE PROJECT · TRUTH · LOVE · WISDOM · CREATION</div></footer>
 <script>
 let ko=false;const lang=document.createElement('button');lang.textContent='한국어';lang.style.cssText='position:fixed;right:4%;top:12px;z-index:9;background:#d7b36a;color:#142238';document.body.append(lang);lang.onclick=()=>{ko=!ko;document.documentElement.lang=ko?'ko':'en';document.querySelectorAll('[data-en]').forEach(e=>e.textContent=ko?e.dataset.ko:e.dataset.en);lang.textContent=ko?'English':'한국어';};
 const fields=['action','people','proof','lenses','risk','safeguards'];let record='';document.getElementById('build').onclick=()=>{const labels=ko?['검토할 AI 행위 또는 결정','영향받는 사람과 맥락','증거와 출처','윤리 관점과 충돌','잠재적 위험','보호조치와 인간 감독','검토자 결정']:['AI action or decision','Affected people and context','Evidence and sources','Ethical perspectives and conflicts','Potential risks','Safeguards and human oversight','Reviewer decision'];record=fields.map((id,i)=>labels[i]+'\n'+(document.getElementById(id).value.trim()||'—')).join('\n\n')+'\n\n'+labels[6]+'\n'+document.getElementById('decision').value;document.getElementById('output').textContent=record;};document.getElementById('copy').onclick=()=>{if(record)navigator.clipboard?.writeText(record);};
@@ -523,4 +596,66 @@ let coreReportText='';
 const coreParse=(id)=>document.getElementById(id).value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean).map((line,i)=>({line,n:i+1,parts:line.split('|').map(x=>x.trim())}));
 document.getElementById('coreValidate').onclick=()=>{const claims=coreParse('coreClaims'),evidence=coreParse('coreEvidence'),sources=coreParse('coreSources'),steps=coreParse('coreSteps');const errors=[],warnings=[];const ids=(rows,label)=>{const seen=new Set();rows.forEach(r=>{const id=r.parts[0]||'';if(!id)errors.push(label+' line '+r.n+': missing ID');else if(seen.has(id))errors.push(label+' duplicate ID: '+id);else seen.add(id);});return seen;};const cids=ids(claims,'Claim'),eids=ids(evidence,'Evidence'),sids=ids(sources,'Source'),rids=ids(steps,'Reasoning step');claims.forEach(r=>{if(r.parts.length<4)errors.push('Claim line '+r.n+': expected 4 fields');if(!r.parts[1])errors.push('Claim '+r.parts[0]+': missing claim text');});evidence.forEach(r=>{if(r.parts.length<5)errors.push('Evidence line '+r.n+': expected 5 fields');if(!cids.has(r.parts[1]))errors.push('Evidence '+r.parts[0]+': unknown claim reference '+(r.parts[1]||'(empty)'));if(!['supports','contradicts','context','limits'].includes((r.parts[2]||'').toLowerCase()))errors.push('Evidence '+r.parts[0]+': relation must be supports / contradicts / context / limits');if(r.parts[4]&&!sids.has(r.parts[4]))errors.push('Evidence '+r.parts[0]+': unknown source reference '+r.parts[4]);if(!r.parts[3])errors.push('Evidence '+r.parts[0]+': missing passage / summary');});const relationMap={};evidence.forEach(r=>{const k=r.parts[1];(relationMap[k]??=[]).push((r.parts[2]||'').toLowerCase());});claims.forEach(r=>{const rel=relationMap[r.parts[0]]||[];if(!rel.length)warnings.push('Claim '+r.parts[0]+': no linked evidence');if(rel.includes('supports')&&rel.includes('contradicts'))warnings.push('Claim '+r.parts[0]+': both supporting and contradicting evidence are registered');});steps.forEach(r=>{if(r.parts.length<5)errors.push('Reasoning step line '+r.n+': expected 5 fields');const refs=(r.parts[1]||'').split(',').map(x=>x.trim()).filter(Boolean);if(!refs.length)errors.push('Reasoning step '+r.parts[0]+': no input references');refs.forEach(x=>{if(!cids.has(x)&&!eids.has(x)&&!sids.has(x))errors.push('Reasoning step '+r.parts[0]+': unknown input reference '+x);});if(!cids.has(r.parts[3]))errors.push('Reasoning step '+r.parts[0]+': unknown output claim '+r.parts[3]);if(!r.parts[2])errors.push('Reasoning step '+r.parts[0]+': missing inference type');});sources.forEach(r=>{if(r.parts.length<6)errors.push('Source line '+r.n+': expected 6 fields');if(!r.parts[1]||!r.parts[2])errors.push('Source '+r.parts[0]+': missing author / institution or title');});if(!claims.length)warnings.push('No claims entered');if(!sources.length)warnings.push('No source records entered');if(!steps.length)warnings.push('No reasoning steps entered');const lines=['LOGOSAI EVIDENCE-BASED KNOWLEDGE & REASONING — STRUCTURAL REVIEW','Generated: '+new Date().toISOString(),'Claims: '+claims.length+' | Evidence records: '+evidence.length+' | Sources: '+sources.length+' | Reasoning steps: '+steps.length,'Structural result: '+(errors.length?'ISSUES FOUND':'NO STRUCTURAL ERRORS DETECTED'),'','ERRORS'];lines.push(...(errors.length?errors.map(x=>'- '+x):['None']));lines.push('','WARNINGS');lines.push(...(warnings.length?warnings.map(x=>'- '+x):['None']));lines.push('','Counter-evidence / uncertainty: '+(document.getElementById('coreCounter').value.trim()||'Not supplied'),'Proposed conclusion: '+(document.getElementById('coreConclusion').value.trim()||'Not supplied'),'Reviewer: '+(document.getElementById('coreReviewer').value.trim()||'Not supplied'),'','LIMITATION: This checks record structure and declared references only. It does not authenticate sources, semantically verify support, validate inference, or establish truth.');coreReportText=lines.join('\\n');document.getElementById('coreOutput').textContent=coreReportText;};
 document.getElementById('coreCopy').onclick=()=>{if(coreReportText)navigator.clipboard?.writeText(coreReportText);};
+
+/* Section 23: Multi-source Intelligence & Knowledge Graph — session-only structural review */
+(function(){
+ const root=document.getElementById('multi-source-intelligence-knowledge-graph'); if(!root || root.dataset.initialized) return; root.dataset.initialized='1';
+ const nodes=[], sources=[], edges=[], conflicts=[];
+ const $=id=>document.getElementById(id), val=id=>$(id).value.trim();
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const say=(id,msg)=>{$(id).textContent=msg;};
+ const add=(arr,item)=>{arr.push(item);render();};
+ $('kg-add-node').addEventListener('click',()=>{
+  const n={id:val('kg-node-id'),type:val('kg-node-type'),label:val('kg-node-label'),domain:val('kg-node-domain'),summary:val('kg-node-summary'),source:val('kg-node-source'),status:val('kg-node-status')};
+  if(!n.id||!n.type||!n.label||!n.domain){say('kg-validation','노드 ID, 유형, 명칭, 지식 영역을 입력하세요.');return;} add(nodes,n);
+ });
+ $('kg-add-source').addEventListener('click',()=>{
+  const s={id:val('kg-source-id'),author:val('kg-source-author'),title:val('kg-source-title'),date:val('kg-source-date'),locator:val('kg-source-locator'),type:val('kg-source-type'),status:val('kg-source-status')};
+  if(!s.id||!s.author||!s.title||!s.type){say('kg-validation','출처 ID, 저자/기관, 제목, 자료 유형을 입력하세요.');return;} add(sources,s);
+ });
+ $('kg-add-edge').addEventListener('click',()=>{
+  const e={id:val('kg-edge-id'),from:val('kg-edge-from'),type:val('kg-edge-type'),to:val('kg-edge-to'),source:val('kg-edge-source'),note:val('kg-edge-note')};
+  if(!e.id||!e.from||!e.type||!e.to){say('kg-validation','관계 ID, 출발·도착 노드, 관계 유형을 입력하세요.');return;} add(edges,e);
+ });
+ $('kg-add-conflict').addEventListener('click',()=>{
+  const c={nodes:val('kg-conflict-nodes').split(',').map(x=>x.trim()).filter(Boolean),kind:val('kg-conflict-kind'),detail:val('kg-conflict-detail')};
+  if(!c.nodes.length||!c.detail){say('kg-validation','관련 노드 ID와 쟁점 설명을 입력하세요.');return;} add(conflicts,c);
+ });
+ function render(){
+  $('kg-node-count').textContent=nodes.length; $('kg-edge-count').textContent=edges.length; $('kg-source-count').textContent=sources.length;
+  $('kg-node-list').innerHTML=nodes.length?nodes.map(n=>'<div class="data-item"><b>'+esc(n.id)+' · '+esc(n.label)+'</b><br>'+esc(n.type)+' / '+esc(n.domain)+' / '+esc(n.status)+(n.source?' · 출처 '+esc(n.source):'')+'</div>').join(''):'등록된 노드가 없습니다.';
+  $('kg-source-list').innerHTML=sources.length?sources.map(s=>'<div class="data-item"><b>'+esc(s.id)+' · '+esc(s.title)+'</b><br>'+esc(s.author)+' / '+esc(s.type)+' / '+esc(s.status)+'</div>').join(''):'등록된 출처가 없습니다.';
+  $('kg-edge-list').innerHTML=edges.length?edges.map(e=>'<div class="data-item"><b>'+esc(e.id)+': '+esc(e.from)+' —['+esc(e.type)+']→ '+esc(e.to)+'</b><br>'+esc(e.note)+(e.source?' · 출처 '+esc(e.source):'')+'</div>').join(''):'등록된 관계가 없습니다.';
+  $('kg-conflict-list').innerHTML=conflicts.length?conflicts.map(c=>'<div class="data-item"><b>'+esc(c.kind)+' · '+esc(c.nodes.join(', '))+'</b><br>'+esc(c.detail)+'</div>').join(''):'등록된 쟁점이 없습니다.';
+ }
+ function validate(){
+  const issues=[], nodeIds=new Set(nodes.map(n=>n.id)), sourceIds=new Set(sources.map(s=>s.id)), edgeIds=new Set(edges.map(e=>e.id));
+  function duplicates(arr,label){const seen=new Set();arr.forEach(id=>{if(seen.has(id))issues.push('중복 '+label+' ID: '+id);seen.add(id);});}
+  duplicates(nodes.map(n=>n.id),'노드');duplicates(sources.map(s=>s.id),'출처');duplicates(edges.map(e=>e.id),'관계');
+  nodes.forEach(n=>{if(!n.summary)issues.push(n.id+': 요약/한계 설명 누락');if(n.source&&!sourceIds.has(n.source))issues.push(n.id+': 존재하지 않는 출처 참조 '+n.source);});
+  edges.forEach(e=>{if(!nodeIds.has(e.from))issues.push(e.id+': 출발 노드 미존재 '+e.from);if(!nodeIds.has(e.to))issues.push(e.id+': 도착 노드 미존재 '+e.to);if(e.source&&!sourceIds.has(e.source))issues.push(e.id+': 존재하지 않는 출처 참조 '+e.source);if(e.from===e.to)issues.push(e.id+': 자기 자신을 가리키는 관계 — 의도 여부 확인');});
+  const connected=new Set();edges.forEach(e=>{connected.add(e.from);connected.add(e.to);});
+  nodes.filter(n=>!connected.has(n.id)).forEach(n=>issues.push(n.id+': 관계가 없는 고립 노드'));
+  const linkedSources=new Set(nodes.map(n=>n.source).filter(Boolean).concat(edges.map(e=>e.source).filter(Boolean)));
+  sources.filter(s=>!linkedSources.has(s.id)).forEach(s=>issues.push(s.id+': 노드 또는 관계에서 참조되지 않은 출처'));
+  edges.forEach((e,i)=>edges.slice(i+1).forEach(other=>{if(e.from===other.from&&e.to===other.to&&((e.type==='supports'&&other.type==='contradicts')||(e.type==='contradicts'&&other.type==='supports')))issues.push(e.from+' → '+e.to+': supports와 contradicts 관계가 함께 등록됨 — 근거와 맥락 검토 필요');}));
+  conflicts.forEach(c=>c.nodes.forEach(id=>{if(!nodeIds.has(id))issues.push('쟁점 기록의 노드 참조 미존재: '+id);}));
+  return issues;
+ }
+ $('kg-validate').addEventListener('click',()=>{const issues=validate();say('kg-validation',issues.length?'검토 필요 항목 '+issues.length+'건\n• '+issues.join('\n• '):'등록된 항목에서 기본 구조 오류가 발견되지 않았습니다. 이는 사실성·출처 진위·추론의 타당성을 보증하지 않습니다.');});
+ function report(){
+  const issues=validate(), lines=['LOGOSAI MULTI-SOURCE INTELLIGENCE & KNOWLEDGE GRAPH REVIEW','생성 시각: '+new Date().toLocaleString(),'','[요약] 노드 '+nodes.length+'건 / 관계 '+edges.length+'건 / 출처 '+sources.length+'건 / 쟁점 '+conflicts.length+'건','','[노드]'];
+  nodes.forEach(n=>lines.push(n.id+' | '+n.type+' | '+n.domain+' | '+n.label+' | status='+n.status+' | source='+(n.source||'-')+' | '+(n.summary||'요약 없음')));
+  lines.push('','[출처]');sources.forEach(s=>lines.push([s.id,s.author,s.title,s.date,s.type,s.status,s.locator].join(' | ')));
+  lines.push('','[관계]');edges.forEach(e=>lines.push([e.id,e.from,e.type,e.to,e.source||'-',e.note].join(' | ')));
+  lines.push('','[상충·불확실성]');conflicts.forEach(c=>lines.push(c.kind+' | '+c.nodes.join(', ')+' | '+c.detail));
+  lines.push('','[구조 검증]');lines.push(issues.length?issues.map((x,i)=>(i+1)+'. '+x).join('\n'):'기본 구조 검사에서 오류 미발견');
+  lines.push('','[한계] 자동 출처 인증, 사실 검증, 의미 분석, 추론의 타당성 판정, 외부 데이터 검색 및 영구 저장 기능은 제공하지 않음.');
+  return lines.join('\n');
+ }
+ $('kg-generate-report').addEventListener('click',()=>{$('kg-report').value=report();});
+ $('kg-copy-report').addEventListener('click',async()=>{if(!$('kg-report').value)$('kg-report').value=report();try{await navigator.clipboard.writeText($('kg-report').value);say('kg-validation','보고서를 클립보드에 복사했습니다.');}catch(e){$('kg-report').select();say('kg-validation','자동 복사에 실패했습니다. 보고서 내용을 선택해 복사하세요.');}});
+ $('kg-export-json').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({nodes,sources,edges,conflicts},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='logosai-knowledge-graph.json';a.click();URL.revokeObjectURL(url);});
+ render();
+})();
 </script></body></html>
