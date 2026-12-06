@@ -1,5 +1,6 @@
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
 const MAX_BODY = 32000;
+const COLLECTOR_TIMEOUT_MS = 12000;
 const ALLOWED_ORIGINS = new Set(["https://joodongsung.github.io"]);
 function json(data,status=200,headers={}) { return new Response(JSON.stringify(data,null,2),{status,headers:{...JSON_HEADERS,...headers}}); }
 function cors(request,env) { const origin=request.headers.get("Origin")||""; const allowed=env.ALLOWED_ORIGIN?origin===env.ALLOWED_ORIGIN:ALLOWED_ORIGINS.has(origin); return allowed?{"access-control-allow-origin":origin,"access-control-allow-methods":"GET, POST, OPTIONS","access-control-allow-headers":"content-type, authorization","vary":"Origin"}:{}; }
@@ -20,6 +21,7 @@ async function insertAudit(db,actor,action,objectType,objectId,details) {
  await db.prepare("INSERT INTO audit_records (actor,action,object_type,object_id,details_json,created_at) VALUES (?,?,?,?,?,?)").bind(actor,action,objectType,objectId,JSON.stringify(details||{}),new Date().toISOString()).run();
 }
 async function storeAiEvent(env,input,actor="ai-system") {
+ if(!input || typeof input!=="object" || Array.isArray(input)) throw new Error("INVALID_EVENT");
  const event={event_type:safeText(input.event_type||"model_event",100),model:safeText(input.model||"unspecified",120),action:safeText(input.action||"",500),outcome:safeText(input.outcome||"",500),summary:safeText(input.summary||"",1600),risk_indicators:safeText(input.risk_indicators||"",800),severity:["low","medium","high","critical"].includes(input.severity)?input.severity:"unknown",occurred_at:safeText(input.occurred_at||new Date().toISOString(),50),source_system:safeText(input.source_system||"external-integration",120)};
  const eventId=crypto.randomUUID(), risk=classify(event), hash=await digest(JSON.stringify(event));
  await env.DB.prepare("INSERT INTO ai_events (id,event_type,model,action,outcome,summary,risk_indicators,severity,occurred_at,source_system,payload_sha256,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)").bind(eventId,event.event_type,event.model,event.action,event.outcome,event.summary,event.risk_indicators,event.severity,event.occurred_at,event.source_system,hash,new Date().toISOString()).run();
@@ -31,11 +33,11 @@ async function ingestPublicResearch(env) {
  const sources=[
   {name:"Crossref",url:"https://api.crossref.org/works?rows=10&sort=published&order=desc&select=DOI,title,author,published,URL,type",kind:"research_metadata"},
   {name:"OpenAlex",url:"https://api.openalex.org/works?per-page=10&sort=publication_date:desc&select=id,doi,title,publication_date,authorships,primary_location",kind:"research_metadata"},
-  {name:"Europe PMC",url:"https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=FIRST_PDATE:%5B2026-01-01%20TO%20*%5D&format=json&pageSize=10&sort_date=y",kind:"biomedical_literature"}
+  {name:"Europe PMC",url:"https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=FIRST_PDATE:%5B"+new Date(Date.now()-30*86400000).toISOString().slice(0,10)+"%20TO%20*%5D&format=json&pageSize=25&sort_date=y",kind:"biomedical_literature"}
  ];
  const results=[];
  for(const source of sources)try {
-  const response=await fetch(source.url,{headers:{"accept":"application/json","user-agent":"LOGOSAI-Research-Collector/0.1"}});
+  const response=await fetch(source.url,{headers:{"accept":"application/json","user-agent":"LOGOSAI-Research-Collector/0.2"},signal:AbortSignal.timeout(COLLECTOR_TIMEOUT_MS)});
   if(!response.ok)throw new Error("HTTP_"+response.status);
   const payload=await response.json();
   const records=source.name==="Crossref"?(payload.message?.items||[]):source.name==="OpenAlex"?(payload.results||[]):(payload.resultList?.result||[]);
@@ -63,6 +65,11 @@ async function handle(request,env) {
   if(!auth(request,env.API_TOKEN))return json({error:"unauthorized"},401);
   const [e,a,r]=await Promise.all([env.DB.prepare("SELECT COUNT(*) AS n FROM evidence").first(),env.DB.prepare("SELECT COUNT(*) AS n FROM ai_events").first(),env.DB.prepare("SELECT COUNT(*) AS n FROM alerts WHERE status='OPEN'").first()]);
   return json({evidence_count:e.n,ai_event_count:a.n,open_alert_count:r.n,checked_at:new Date().toISOString()});
+ }
+ if(path==="/api/collect/run"&&method==="POST") {
+  if(!auth(request,env.API_TOKEN))return json({error:"unauthorized"},401);
+  const results=await ingestPublicResearch(env);
+  return json({triggered_at:new Date().toISOString(),results},202);
  }
  if(path==="/api/ingest/ai-logs"&&method==="POST") {
   if(!auth(request,env.API_TOKEN))return json({error:"unauthorized"},401);
