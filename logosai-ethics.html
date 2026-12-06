@@ -728,6 +728,21 @@
   <textarea id="ca-report" rows="16" readonly placeholder="평가 기록이 여기에 생성됩니다."></textarea>
   <p class="small">주의: 이 도구는 입력 내용을 정리하는 연구용 프로토타입입니다. 실제 측정·자료 수집·독립 감사·법적 인증·자동 윤리 판정을 수행하지 않습니다. 지표를 수치화했다고 해서 가치 판단이 객관적으로 완결되는 것은 아닙니다. 중대한 생명·존엄 침해는 다른 성과의 증가로 상쇄하지 말고 별도 위험으로 다루어야 합니다. 기록은 현재 브라우저 세션에서만 처리됩니다.</p>
  </div>
+
+ <div class="divider"></div>
+ <div id="real-world-operations-platform">
+  <div class="section-kicker">SECTION 27 · REAL-WORLD DATA & LIVE OPERATIONS</div>
+  <h3>LOGOSAI 실제 운영형 데이터 수집·AI 위험 감시 플랫폼</h3>
+  <p>정적 연구 프레임워크를 외부 데이터 수집과 AI 운영 로그 감시가 가능한 백엔드 구조로 확장합니다. 무료 우선 운영을 위해 Cloudflare Workers와 D1 기반의 초기 구현을 저장소에 추가했습니다.</p>
+  <div class="grid two">
+   <div class="data-item"><h4>외부 연구 메타데이터 수집</h4><p>Crossref·OpenAlex·Europe PMC에서 서지 메타데이터를 15분 간격으로 수집하도록 설계했습니다.</p></div>
+   <div class="data-item"><h4>AI 운영 로그 수신</h4><p>연동된 AI 서비스가 구조화된 이벤트를 API로 전송하면 저장하고 규칙 기반 위험 신호를 분류합니다.</p></div>
+   <div class="data-item"><h4>위험 경보 및 검토</h4><p>중간·높음·치명 경보를 생성하고 별도 감사 토큰을 가진 검토자가 상태와 검토 의견을 기록할 수 있습니다.</p></div>
+   <div class="data-item"><h4>감사 추적</h4><p>이벤트 해시와 작업 기록을 남깁니다. 다만 현재 DB 기록은 불변·독립 인증된 감사 증거가 아닙니다.</p></div>
+  </div>
+  <p><a href="./logosai-live-console.html">LOGOSAI 실시간 운영 콘솔 열기</a> · <a href="./backend/README.md">백엔드 설치·배포·API 연동 안내</a></p>
+  <p class="small">현재 코드는 저장소에 반영된 배포 준비용 초기 백엔드입니다. Cloudflare 계정, D1 데이터베이스 생성, 비밀키 등록, 배포 및 실제 AI 시스템의 로그 연동이 완료되어야 온라인 운영이 시작됩니다. 15분 주기 수집은 실시간 스트리밍이 아니며, 위험 분류는 초기 규칙 기반 보조 기능으로 독립 감사나 안전 인증을 대체하지 않습니다.</p>
+ </div>
 </section>
 </main><footer><div class="wrap">THE HUMAN RENAISSANCE PROJECT · TRUTH · LOVE · WISDOM · CREATION</div></footer>
 <script>
