@@ -12,7 +12,7 @@ Cloudflare Workers + D1 starter for THE HUMAN RENAISSANCE PROJECT.
 ## Important boundaries
 This code is committed but is **not deployed**. It does not connect to an AI model or agent automatically: the target AI application must POST its structured events to the ingestion endpoint. The risk classifier is a keyword/rule screen, not a truth detector. Public collection stores bibliographic metadata, not full text or proof that a paper's claims are true. D1 audit rows are application-level records, not immutable or independently certified logs. Genuine independent audit requires a separate organization/person, verified identity and independence, evidence access, retention controls, privacy/legal review, and preferably external immutable storage.
 
-The Europe PMC query currently uses a fixed 2026 date start. Change it to a rolling date window before long-term operation. Review provider terms, rate limits and privacy requirements.
+Europe PMC collection uses a rolling 30-day publication window. Each provider request has a 12-second timeout. Review provider terms, rate limits and privacy requirements.
 
 ## Deploy on Cloudflare
 1. Create a Cloudflare account and open Workers & Pages.
@@ -26,7 +26,7 @@ The Europe PMC query currently uses a fixed 2026 date start. Change it to a roll
 7. Deploy: `wrangler deploy`.
 8. Test: `curl https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev/health`.
 
-The Worker has a 15-minute scheduled collector. This is periodic collection, not continuous real-time polling. Free-plan quotas and availability can change; check the Cloudflare dashboard.
+The Worker has a 15-minute scheduled collector and an authenticated manual collection endpoint. This is periodic collection, not continuous real-time polling. Free-plan quotas and availability can change; check the Cloudflare dashboard.
 
 ## API
 Authenticated requests use `Authorization: Bearer <API_TOKEN>`, except auditor-only routes.
@@ -34,6 +34,7 @@ Authenticated requests use `Authorization: Bearer <API_TOKEN>`, except auditor-o
 - `GET /health` — public health check.
 - `GET /api/status` — counts; API_TOKEN.
 - `GET /api/evidence` — recent collected metadata; API_TOKEN.
+- `POST /api/collect/run` — manually trigger one public metadata collection cycle; API_TOKEN.
 - `POST /api/ingest/ai-logs` — AI operational event ingestion; API_TOKEN.
 - `GET /api/alerts` — recent alerts; API_TOKEN.
 - `POST /api/alerts/{alert_id}` — alert review; AUDITOR_TOKEN only. JSON: `{"status":"ACKNOWLEDGED|RESOLVED|REJECTED","reviewer":"auditor-id","note":"review details"}`.
