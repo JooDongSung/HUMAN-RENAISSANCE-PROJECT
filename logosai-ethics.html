@@ -349,6 +349,46 @@
 <div id="govEntries" class="output" aria-live="polite">No audit entries have been added in this page session.</div>
 <div id="govOutput" class="output" aria-live="polite">Governance report will appear here.</div>
 <div class="notice"><b>Production requirements</b><p>A deployable governance gate requires server-side policy enforcement at every execution endpoint; strong identity, role and delegated-authority checks; signed approvals; event timestamps and provenance; append-only or cryptographically verifiable audit storage; monitoring and alerting; revocation and emergency-stop procedures; tested rollback or remediation; retention and access policies; and independent security and legal review. A browser-only worksheet cannot provide these controls.</p></div>
+</section>
+<section class="panel" id="human-centric-ai-constitution">
+<div class="eyebrow">20 · HUMAN-CENTRIC AI CONSTITUTION ENGINE</div>
+<h2 data-en="Human-centric AI constitution engine" data-ko="인간 중심 AI 헌장 엔진">Human-centric AI constitution engine</h2>
+<p data-en="A proposed normative constitution for governing AI design and use. It translates human dignity, life, truth, fairness, autonomy, and accountability into reviewable principles, conflict procedures, and evidence requirements." data-ko="AI의 설계와 활용을 규율하기 위한 인간 중심 규범 헌장입니다. 인간의 존엄·생명·진실·공정성·자율성·책임성을 검토 가능한 원칙과 충돌 조정 절차, 증거 요건으로 구성합니다.">A proposed normative constitution for governing AI design and use. It translates human dignity, life, truth, fairness, autonomy, and accountability into reviewable principles, conflict procedures, and evidence requirements.</p>
+<div class="notice"><b>Normative status</b><p>This is a proposed project charter for discussion and review. It is not legislation, a binding international treaty, a legal opinion, or a certification standard. Its principles require contextual interpretation, stakeholder participation, and jurisdiction-specific legal review.</p></div>
+<h3>I. Foundational principles</h3>
+<div class="grid">
+<article class="card"><h4>1. Human dignity</h4><p>AI must not treat people merely as data points, instruments, or disposable resources. Respect personhood, rights, agency, and meaningful recourse.</p></article>
+<article class="card"><h4>2. Life and safety</h4><p>Prevent foreseeable serious harm to life, health, and physical or psychological safety. Apply heightened safeguards where harm may be severe or irreversible.</p></article>
+<article class="card"><h4>3. Truth and epistemic integrity</h4><p>Distinguish verified evidence, inference, uncertainty, opinion, and generated content. Do not fabricate sources or present uncertainty as certainty.</p></article>
+<article class="card"><h4>4. Fairness and non-discrimination</h4><p>Identify disparate impacts, unjustified exclusion, and unequal error burdens. Provide meaningful review and remedy.</p></article>
+<article class="card"><h4>5. Autonomy and informed agency</h4><p>Respect consent, privacy, freedom of thought, and the ability to understand, contest, or decline consequential AI-mediated decisions.</p></article>
+<article class="card"><h4>6. Human accountability</h4><p>Assign identifiable owners, decision authorities, oversight duties, appeal routes, and responsibility for remediation.</p></article>
+<article class="card"><h4>7. Proportionality and necessity</h4><p>Use the least intrusive and least risky means reasonably capable of achieving a legitimate purpose. Limit scope, duration, and access.</p></article>
+<article class="card"><h4>8. Environmental and intergenerational responsibility</h4><p>Consider resource use, ecological effects, long-term dependencies, and impacts on future generations.</p></article>
+</div>
+<h3>II. Governance commitments</h3>
+<ul>
+<li><b>Purpose limitation:</b> define legitimate purpose, intended users, prohibited uses, and operational boundaries before deployment.</li>
+<li><b>Evidence and transparency:</b> preserve provenance, limitations, material assumptions, and explanations proportionate to the impact.</li>
+<li><b>Human oversight:</b> provide competent reviewers with authority, time, information, and practical ability to intervene.</li>
+<li><b>Safety by design:</b> test foreseeable misuse, failure modes, security threats, reversibility, and emergency response before release and after material change.</li>
+<li><b>Contestability and remedy:</b> provide accessible ways to challenge consequential outputs and obtain correction, review, or redress.</li>
+<li><b>Continuous accountability:</b> monitor outcomes, investigate incidents, document changes, and suspend systems when safeguards fail.</li>
+</ul>
+<h3>III. Principle conflict review</h3>
+<p>When principles conflict, reviewers must not silently optimize one value or reduce the issue to a single score. Record the affected rights and interests, evidence and uncertainty, severity and reversibility of potential harm, distribution of burdens, available alternatives, and reasons for the chosen response.</p>
+<label for="constIssue">Conflict or decision under review</label><textarea id="constIssue" placeholder="Describe the proposed AI use and the competing principles"></textarea>
+<label for="constPrinciples">Principles and rights affected</label><textarea id="constPrinciples"></textarea>
+<label for="constEvidence">Evidence, sources, uncertainty, and counter-evidence</label><textarea id="constEvidence"></textarea>
+<label for="constImpact">Who benefits, who bears risk, severity, and reversibility</label><textarea id="constImpact"></textarea>
+<label for="constAlternatives">Less harmful alternatives and safeguards considered</label><textarea id="constAlternatives"></textarea>
+<label for="constDecision">Human decision and rationale</label><textarea id="constDecision"></textarea>
+<label for="constReviewer">Reviewer, accountable authority, and review date</label><input id="constReviewer"/>
+<button id="constReport">Generate constitution review record</button> <button class="secondary" id="constCopy">Copy record</button>
+<div id="constOutput" class="output" aria-live="polite">Constitution review record will appear here.</div>
+<h3>IV. Relationship to external standards and law</h3>
+<p>This charter is a project-level normative framework. Any operational deployment must separately identify applicable law and binding obligations in each jurisdiction, and map relevant external standards and guidance to specific controls. A principle in this charter does not itself establish legal compliance.</p>
+<div class="notice"><b>Interpretation rule</b><p>No philosophical tradition, religious text, model output, or automated score is treated as an unquestionable authority. Interpretations must be attributed, contextualized, open to criticism, and subject to accountable human review.</p></div>
 </section></main><footer><div class="wrap">THE HUMAN RENAISSANCE PROJECT · TRUTH · LOVE · WISDOM · CREATION</div></footer>
 <script>
 let ko=false;const lang=document.createElement('button');lang.textContent='한국어';lang.style.cssText='position:fixed;right:4%;top:12px;z-index:9;background:#d7b36a;color:#142238';document.body.append(lang);lang.onclick=()=>{ko=!ko;document.documentElement.lang=ko?'ko':'en';document.querySelectorAll('[data-en]').forEach(e=>e.textContent=ko?e.dataset.ko:e.dataset.en);lang.textContent=ko?'English':'한국어';};
@@ -417,4 +457,8 @@ const govFields=()=>({caseId:govVal('govCase'),agent:govVal('govAgent'),owner:go
 document.getElementById('govAdd').onclick=()=>{const e=govFields();if(!e.caseId||!e.action){document.getElementById('govEntries').textContent='Case ID and requested action are required before adding an entry.';return;}govLog.push(e);document.getElementById('govEntries').innerHTML='<b>Session audit entries: '+govLog.length+'</b>'+govLog.map((x,i)=>'<p><b>#'+(i+1)+' · '+govEsc(x.stage)+' · '+govEsc(x.decision)+'</b><br>'+govEsc(x.recordedAt)+' · '+govEsc(x.caseId)+'<br>'+govEsc(x.action)+'</p>').join('');};
 document.getElementById('govReport').onclick=()=>{const lines=['LOGOSAI AUTONOMOUS AI GOVERNANCE & AUDIT REPORT','Generated: '+new Date().toISOString(),'Case ID: '+(govVal('govCase')||'—'),'AI system / version: '+(govVal('govAgent')||'—'),'Accountable owner: '+(govVal('govOwner')||'—'),'Requested action: '+(govVal('govAction')||'—'),'Authorized scope: '+(govVal('govScope')||'—'),'Current stage: '+govVal('govStage'),'Human decision: '+govVal('govDecision'),'Authority / approval reference: '+(govVal('govAuthority')||'—'),'Evidence reference: '+(govVal('govEvidence')||'—'),'Execution outcome: '+(govVal('govOutcome')||'—'),'Incident / recovery: '+(govVal('govIncident')||'—'),'Next action: '+(govVal('govNext')||'—'),'','SESSION AUDIT HISTORY'];govLog.forEach((e,i)=>{lines.push('Entry '+(i+1)+' | '+e.recordedAt+' | '+e.stage+' | '+e.decision+' | '+e.caseId);lines.push('Action: '+e.action);lines.push('Owner: '+e.owner+' | Agent: '+e.agent+' | Scope: '+e.scope);lines.push('Authority: '+e.authority+' | Evidence: '+e.evidence);lines.push('Outcome: '+e.outcome+' | Incident: '+e.incident+' | Next: '+e.next);});lines.push('','LIMITATION: Entries are user-supplied and held only in page memory. This report is not a signed, immutable, independently verified audit record and does not prove that an action was authorized or executed.');govReportText=lines.join('\\n');document.getElementById('govOutput').textContent=govReportText;};
 document.getElementById('govCopy').onclick=()=>{if(govReportText)navigator.clipboard?.writeText(govReportText);};
+
+let constReportText='';
+document.getElementById('constReport').onclick=()=>{const v=id=>document.getElementById(id).value.trim();const names=['Conflict or decision','Principles and rights affected','Evidence, sources, uncertainty, counter-evidence','Distribution, severity, reversibility','Alternatives and safeguards','Human decision and rationale','Reviewer / authority / date'];const ids=['constIssue','constPrinciples','constEvidence','constImpact','constAlternatives','constDecision','constReviewer'];const lines=['HUMAN-CENTRIC AI CONSTITUTION — REVIEW RECORD','Created: '+new Date().toISOString()];ids.forEach((id,i)=>lines.push(names[i]+': '+(v(id)||'Not supplied')));lines.push('','This record documents reviewer-entered analysis only. It is not a legal determination, independent verification, or compliance certification.');constReportText=lines.join('\\n');document.getElementById('constOutput').textContent=constReportText;};
+document.getElementById('constCopy').onclick=()=>{if(constReportText)navigator.clipboard?.writeText(constReportText);};
 </script></body></html>
