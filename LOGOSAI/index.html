@@ -9,6 +9,7 @@
 .wrap{width:min(1080px,calc(100% - 36px));margin:auto}header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#07111fee;backdrop-filter:blur(12px)}
 nav{height:68px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:.14em}.brand span,.tag{color:var(--cyan)}nav a,.btn{color:var(--ink);text-decoration:none}
 nav .links{display:flex;gap:22px;color:var(--muted);font-size:.9rem}
+.lang-toggle{padding:9px 14px;border:1px solid #47728f;border-radius:24px;background:#10243a;color:var(--ink);font:inherit;font-weight:800;cursor:pointer}.lang-toggle:hover{border-color:var(--cyan);color:var(--cyan)}
 .manifesto{margin:0 0 54px;padding:30px 26px;border:1px solid #3d7189;border-radius:20px;background:linear-gradient(120deg,#102c42,#0b1b2b);text-align:center;box-shadow:0 16px 48px #0005}.manifesto p{margin:0;font-size:clamp(1.25rem,3.2vw,2.25rem);line-height:1.5;font-weight:850;letter-spacing:-.025em}.manifesto strong{display:block;color:var(--cyan);margin-top:8px;font-size:clamp(1.45rem,3.8vw,2.65rem)}.manifesto small{display:block;margin-top:12px;color:var(--muted);letter-spacing:.12em;font-weight:800}.hero{padding:58px 0 76px}.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:center}
 .tag{font-size:.78rem;letter-spacing:.16em;font-weight:800}h1{font-size:clamp(2.7rem,6vw,5rem);line-height:1.1;letter-spacing:-.04em;margin:18px 0}
 h1 em{font-style:normal;color:var(--cyan)}.lead{max-width:690px;color:var(--muted);font-size:1.12rem}
@@ -24,11 +25,46 @@ section{padding:68px 0;border-top:1px solid #172c40}.head{max-width:720px;margin
 footer{padding:30px 0;color:var(--muted);border-top:1px solid var(--line);font-size:.86rem}
 @media(max-width:760px){.hero-grid,.split{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.links{display:none}.hero{padding:65px 0}}
 </style></head><body>
-<header><div class="wrap"><nav><a class="brand" href="#top">LOGOS<span>AI</span></a><div class="links"><a href="#platform">플랫폼</a><a href="#secretary">Chat Secretary</a><a href="#safety">위험 감시</a><a href="#technology">기술 구조</a></div><a class="btn" href="#contact">협력 안내</a></nav></div></header>
+<header><div class="wrap"><nav><a class="brand" href="#top">LOGOS<span>AI</span></a><div class="links"><a href="#platform">플랫폼</a><a href="#secretary">Chat Secretary</a><a href="#safety">위험 감시</a><a href="#technology">기술 구조</a></div><div style="display:flex;align-items:center;gap:10px"><button class="lang-toggle" id="languageToggle" type="button" aria-label="Switch language">EN</button><a class="btn" href="#contact">협력 안내</a></div></nav></div></header>
 <main id="top"><section class="hero"><div class="wrap"><div class="manifesto"><p>인류 권력의 역사는 실패했음을 솔직히 겸허하게 인정하고,<strong>이제 인류 시스템관리의 역사가 시작됩니다.</strong></p><small>LOGOS AI SYSTEM</small></div></div><div class="wrap hero-grid"><div><div class="tag">TRUSTWORTHY AI · ETHICS · SAFETY</div><h1>AI의 가능성에<br><em>책임과 신뢰</em>를 더하다</h1><p class="lead">LOGOSAI는 AI의 판단과 실행을 윤리·규범·위험 관점에서 검증하는 기술 생태계를 지향합니다. Chat Secretary와 함께 더 안전하고 책임 있는 AI 운영 환경을 설계합니다.</p><div class="actions"><a class="btn primary" href="#platform">플랫폼 살펴보기</a><a class="btn" href="#contact">협력 안내</a></div></div><div class="visual"><div><div class="orb">LOGOS<br>AI</div><div class="metrics"><div class="metric"><b>01</b>판단 전 검증</div><div class="metric"><b>02</b>위험 신호</div><div class="metric"><b>03</b>근거 기록</div></div></div></div></div></section>
 <section id="platform"><div class="wrap"><div class="head"><div class="tag">THE ECOSYSTEM</div><h2>하나의 생태계, 세 가지 핵심 역량</h2><p class="muted">검증 엔진과 사용자 접점, 운영 감시를 연결해 AI의 책임 있는 활용을 지원합니다.</p></div><div class="cards"><article class="card"><div>⚖️</div><h3>LOGOSAI Ethics</h3><p>복수의 윤리적 관점과 규칙을 적용해 AI의 응답 및 실행 계획을 사전 검토하는 검증 구조를 지향합니다.</p></article><article class="card"><div>✦</div><h3>Chat Secretary™</h3><p>질문 응답, 정보 정리, 문서 작성 및 업무 흐름 지원을 목표로 하는 대화형 AI 비서입니다.</p></article><article class="card"><div>◉</div><h3>AI 운영 로그·위험 감시</h3><p>AI 운영 이벤트와 위험 신호를 수집·분류하고 검토 가능한 기록과 보고서로 연결하는 운영 체계입니다.</p></article></div></div></section>
 <section id="secretary"><div class="wrap split"><div class="feature"><div class="tag">CHAT SECRETARY™</div><h3>일상의 질문부터 업무 지원까지</h3><ul><li>질문 응답 및 자료 요약</li><li>문서·보고서·콘텐츠 작성 지원</li><li>업무 절차와 일정 정리</li><li>LOGOSAI 검증 기능과의 연계 방향</li></ul></div><div class="feature"><div class="tag">CONNECTED BY LOGOSAI</div><h3>편리함에 검증의 원칙을</h3><p>중요한 것은 단순 자동화가 아니라 어떤 근거로 판단했고 어떤 위험을 확인했는지 설명할 수 있는 구조입니다.</p><p>검증 필요 작업 식별, 근거 기반 점검, 위험 수준에 따른 사람의 검토 및 이력 추적을 설계 방향으로 삼습니다.</p></div></div></section>
 <section id="safety"><div class="wrap"><div class="head"><div class="tag">OPERATIONS & SAFETY</div><h2>AI 운영을 관찰하고 위험을 조기에 발견하다</h2><p class="muted">초기 구축 목표는 AI 운영 로그와 위험 이벤트 감시를 중심으로 단계적으로 구현하는 것입니다.</p></div><div class="split"><div class="feature"><h3>초기 구축 범위</h3><ul><li>운영 로그 수집 및 표준화</li><li>위험 이벤트 규칙 기반 탐지</li><li>위험 등급 및 검토 상태 분류</li><li>감사·분석용 리포트 생성</li></ul></div><div class="feature"><div class="tag">CONCEPT PREVIEW</div><p>EVENT_RECEIVED</p><p>RISK_REVIEW_REQUIRED</p><p>category: POLICY_CONFLICT</p><p>status: PENDING_HUMAN_REVIEW</p><p class="notice">위 내용은 개념 예시이며 실제 운영 데이터나 실시간 감시 결과가 아닙니다.</p></div></div></div></section>
 <section id="technology"><div class="wrap"><div class="head"><div class="tag">TECHNOLOGY FLOW</div><h2>입력에서 검증·기록까지</h2><p class="muted">서비스별 요구사항에 따라 모듈을 분리하고 API 방식으로 연동하는 것을 기본 방향으로 합니다.</p></div><div class="flow"><div class="step"><b>01 · INPUT</b>요청·응답·운영 이벤트 수집</div><div class="step"><b>02 · ANALYZE</b>규칙·윤리 프레임·위험 분석</div><div class="step"><b>03 · REVIEW</b>위험 등급 및 검토 절차</div><div class="step"><b>04 · RECORD</b>결과·근거·이력 기록</div></div><p class="notice">기술 소개는 개발 방향을 설명하며, 특허 등록·권리범위 또는 모든 기능의 구현 완료를 의미하지 않습니다.</p></div></section>
 <section id="contact"><div class="wrap"><div class="cta"><div class="tag">BUILD TRUST WITH AI</div><h2>책임 있는 AI의 다음 단계를 함께</h2><p class="muted">기관·기업 협력 및 기술 검토를 위한 공식 문의 채널을 준비 중입니다.</p><p class="notice">공식 연락처와 서비스 운영 정보는 확인 후 추가됩니다.</p></div></div></section></main>
-<footer><div class="wrap">LOGOSAI · Trustworthy AI Ecosystem · © 2026</div></footer></body></html>
+<footer><div class="wrap">LOGOSAI · Trustworthy AI Ecosystem · © 2026</div></footer>
+<script>
+(function(){
+const translations = new Map([
+['플랫폼','Platform'],['위험 감시','Risk Monitoring'],['기술 구조','Technology'],['협력 안내','Contact'],
+['인류 권력의 역사는 실패했음을 솔직히 겸허하게 인정하고,','Let us honestly and humbly acknowledge the failure of humanity’s history of power,'],
+['이제 인류 시스템관리의 역사가 시작됩니다.','Now begins an era of managing humanity’s systems.'],
+['AI의 가능성에','Unlock AI’s potential with'],['책임과 신뢰','responsibility and trust'],
+['LOGOSAI는 AI의 판단과 실행을 윤리·규범·위험 관점에서 검증하는 기술 생태계를 지향합니다. Chat Secretary와 함께 더 안전하고 책임 있는 AI 운영 환경을 설계합니다.','LOGOSAI aims to build a technology ecosystem that evaluates AI decisions and actions through ethics, standards, and risk. Together with Chat Secretary, it seeks to shape a safer and more responsible AI operating environment.'],
+['플랫폼 살펴보기','Explore the Platform'],['판단 전 검증','Pre-action Review'],['위험 신호','Risk Signals'],['근거 기록','Evidence Records'],
+['하나의 생태계, 세 가지 핵심 역량','One Ecosystem, Three Core Capabilities'],['검증 엔진과 사용자 접점, 운영 감시를 연결해 AI의 책임 있는 활용을 지원합니다.','We connect verification engines, user experiences, and operational monitoring to support responsible AI use.'],
+['복수의 윤리적 관점과 규칙을 적용해 AI의 응답 및 실행 계획을 사전 검토하는 검증 구조를 지향합니다.','A verification framework designed to review AI responses and action plans in advance using multiple ethical perspectives and rules.'],
+['질문 응답, 정보 정리, 문서 작성 및 업무 흐름 지원을 목표로 하는 대화형 AI 비서입니다.','A conversational AI assistant designed to answer questions, organize information, draft documents, and support workflows.'],
+['AI 운영 이벤트와 위험 신호를 수집·분류하고 검토 가능한 기록과 보고서로 연결하는 운영 체계입니다.','An operational framework that collects and classifies AI events and risk signals, turning them into reviewable records and reports.'],
+['일상의 질문부터 업무 지원까지','From Everyday Questions to Work Support'],['질문 응답 및 자료 요약','Question answering and information summaries'],['문서·보고서·콘텐츠 작성 지원','Document, report, and content drafting'],['업무 절차와 일정 정리','Workflow and schedule organization'],['LOGOSAI 검증 기능과의 연계 방향','Integration with LOGOSAI verification'],
+['편리함에 검증의 원칙을','Convenience Guided by Verification'],['중요한 것은 단순 자동화가 아니라 어떤 근거로 판단했고 어떤 위험을 확인했는지 설명할 수 있는 구조입니다.','The goal is not automation alone, but a system that can explain the evidence behind decisions and the risks it has identified.'],['검증 필요 작업 식별, 근거 기반 점검, 위험 수준에 따른 사람의 검토 및 이력 추적을 설계 방향으로 삼습니다.','The design direction includes identifying tasks that require verification, evidence-based checks, human review according to risk, and traceable histories.'],
+['AI 운영을 관찰하고 위험을 조기에 발견하다','Observe AI Operations and Detect Risks Early'],['초기 구축 목표는 AI 운영 로그와 위험 이벤트 감시를 중심으로 단계적으로 구현하는 것입니다.','The initial implementation is planned in stages, focusing on AI operational logs and risk-event monitoring.'],['초기 구축 범위','Initial Scope'],['운영 로그 수집 및 표준화','Operational log collection and standardization'],['위험 이벤트 규칙 기반 탐지','Rule-based risk-event detection'],['위험 등급 및 검토 상태 분류','Risk-level and review-status classification'],['감사·분석용 리포트 생성','Audit and analysis reports'],['위 내용은 개념 예시이며 실제 운영 데이터나 실시간 감시 결과가 아닙니다.','This is a conceptual example, not actual operational data or live monitoring results.'],
+['입력에서 검증·기록까지','From Input to Verification and Records'],['서비스별 요구사항에 따라 모듈을 분리하고 API 방식으로 연동하는 것을 기본 방향으로 합니다.','Modules are designed to integrate through APIs according to each service’s requirements.'],['요청·응답·운영 이벤트 수집','Collect requests, responses, and operational events'],['규칙·윤리 프레임·위험 분석','Analyze rules, ethical frameworks, and risks'],['위험 등급 및 검토 절차','Risk levels and review procedures'],['결과·근거·이력 기록','Record results, evidence, and history'],['기술 소개는 개발 방향을 설명하며, 특허 등록·권리범위 또는 모든 기능의 구현 완료를 의미하지 않습니다.','This page describes the development direction; it does not imply patent grant, a specific scope of rights, or completion of every feature.'],
+['책임 있는 AI의 다음 단계를 함께','Together, Let’s Build the Next Step in Responsible AI'],['기관·기업 협력 및 기술 검토를 위한 공식 문의 채널을 준비 중입니다.','An official contact channel for institutional and corporate collaboration and technical review is being prepared.'],['공식 연락처와 서비스 운영 정보는 확인 후 추가됩니다.','Official contact details and service operation information will be added once confirmed.']
+]);
+const button=document.getElementById('languageToggle');
+let english=false;
+button.addEventListener('click',function(){
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(node=>{
+   const value=node.nodeValue;
+   if(!english){if(translations.has(value))node.nodeValue=translations.get(value);}
+   else {for(const [ko,en] of translations){if(value===en){node.nodeValue=ko;break;}}}
+ });
+ english=!english;
+ document.documentElement.lang=english?'en':'ko';
+ button.textContent=english?'한국어':'EN';
+});
+})();
+</script></body></html>
